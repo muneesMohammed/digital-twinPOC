@@ -1,0 +1,21 @@
+linux
+
+
+
+
+registration_id=sim000004
+echo $registration_id
+openssl genrsa -out ./private/${registration_id}.key.pem 4096
+openssl req -config ./openssl_device_intermediate_ca.cnf -key ./private/${registration_id}.key.pem -subj "/CN=$registration_id" -new -sha256 -out ./csr/${registration_id}.csr.pem
+openssl ca -batch -config ./openssl_device_intermediate_ca.cnf -passin pass:1234 -extensions usr_cert -days 30 -notext -md sha256 -in ./csr/${registration_id}.csr.pem -out ./certs/${registration_id}.cert.pem
+cat ./certs/${registration_id}.cert.pem ./certs/azure-iot-test-only.intermediate.cert.pem ./certs/azure-iot-test-only.root.ca.cert.pem > ./certs/${registration_id}-full-chain.cert.pem
+
+
+
+
+openssl pkcs12 -inkey ./private/sim000004.key.pem -in ./certs/sim000004-full-chain.cert.pem -export -passin pass:1234 -passout pass:1234 -out ./certs/sim000004-full-chain.cert.pfx
+
+
+goto --> C:\Users\Munees\Desktop\certification\azure-iot-sdk-csharp\provisioning\device\samples\getting started\X509Sample
+
+dotnet run -- -s 0ne00B2BE31 -c .\..\groupcert\certs\sim000004-full-chain.cert.pfx -p 1234

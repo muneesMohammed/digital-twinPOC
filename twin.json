@@ -1,0 +1,55 @@
+{
+  "@context": "dtmi:dtdl:context;2",
+  "@id": "dtmi:example:Compressor;1",
+   "@type": "Interface",
+   "displayName": "Compressor Datastream Digital Twin",
+   "contents": [
+   {
+       "@type": "Property",
+       "name": "deviceId",
+       "schema": "string",  
+       "displayName": "Device ID",
+       "writable": true  
+       },    
+       {
+       "@type": "Property",
+       "name": "energyConsumed",
+       "schema": "double",     
+       "displayName": "Energy Consumed",
+       "writable": true
+       },    {
+       "@type": "Property",
+       "name": "Ticks",
+       "schema": "double",  
+       "displayName": "Ticks",
+       "writable": true  
+       },    {
+       "@type": "Property",
+       "name": "Pressure_of_the_tank",
+       "schema": "double",
+       "displayName": "Pressure of the Tank",
+       "writable": true
+       },   
+     {
+       "@type": "Property",
+       "name": "Temperature",
+       "schema": "double",
+       "displayName": "Temperature",
+       "writable": true
+     },
+     {
+       "@type": "Property",
+       "name": "Coolant_temperature",
+       "schema": "double",
+       "displayName": "Coolant Temperature",
+       "writable": true
+     },
+     {
+       "@type": "Property",
+       "name": "MotorSpeed",
+       "schema": "double",
+       "displayName": "Motor Speed",
+       "writable": true
+     }
+   ]
+}

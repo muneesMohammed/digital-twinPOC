@@ -1,0 +1,26 @@
+{
+  "@id": "dtmi:example:Factory;1",
+  "@type": "Interface",
+  "displayName": "Factory",
+  "@context": "dtmi:dtdl:context;2",
+  "contents": [
+    {
+      "@type": "Relationship",
+      "name": "contains",
+      "displayName": "contains",
+      "target": "dtmi:example:Compressor;1",
+      "properties": [
+        {
+          "name": "factoryName",
+          "@type":"Property",
+          "schema": "string"
+        },
+        {
+          "name": "factoryAddress",
+          "@type":"Property",
+          "schema": "string"
+        }
+      ]
+    }
+  ]
+}

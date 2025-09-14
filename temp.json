@@ -1,0 +1,17 @@
+{
+    "@id": "dtmi:examples:Compressor;1",
+    "@type": "Interface",
+    "@context": "dtmi:dtdl:context;2",
+    "contents": [
+      {
+        "@type": "Property",
+        "name": "Temperature",
+        "schema": "double"
+      },
+      {
+        "@type": "Property",
+        "name": "pressure",
+        "schema": "integer"
+      }
+    ]
+  }

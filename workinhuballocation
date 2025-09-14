@@ -1,0 +1,285 @@
+using System;
+using System.IO;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Azure.WebJobs;
+using Microsoft.Azure.WebJobs.Extensions.Http;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
+using Microsoft.Azure.Devices.Provisioning.Service;
+using Microsoft.Azure.Devices.Shared;
+
+using System.Net;
+using Microsoft.Extensions.Primitives;
+using System.Net.Http;
+using Azure;
+using Azure.Core.Pipeline;
+using Azure.DigitalTwins.Core;
+using Azure.Identity;
+using System.Collections.Generic;
+using System.Net.Sockets;
+
+namespace huballocationfunction
+{
+    public static class Function1
+    {
+        private static string adtInstanceUrl = Environment.GetEnvironmentVariable("ADT_SERVICE_URL");
+
+        private static readonly HttpClient singletonHttpClientInstance = new HttpClient();
+
+        [FunctionName("Function1")]
+        public static async Task<IActionResult> Run(
+            [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)] HttpRequest req,
+            ILogger log)
+        {
+            var cred = new DefaultAzureCredential();
+            var client = new DigitalTwinsClient(new Uri(adtInstanceUrl), cred);
+            log.LogInformation("C# HTTP trigger function processed a request.");
+
+            // Get request body
+            string requestBody = await new StreamReader(req.Body).ReadToEndAsync();
+            dynamic data = JsonConvert.DeserializeObject(requestBody);
+
+            log.LogInformation("Request.Body:...");
+            log.LogInformation(requestBody);
+
+            // Get registration ID of the device
+            string regId = data?.deviceRuntimeContext?.registrationId;
+
+            string message = "Uncaught error";
+            bool fail = false;
+            ResponseObj obj = new ResponseObj();
+
+            if (regId == null)
+            {
+                message = "Registration ID not provided for the device.";
+                log.LogInformation("Registration ID : NULL");
+                fail = true;
+            }
+            else
+            {
+                string[] hubs = data?.linkedHubs?.ToObject<string[]>();
+
+                // Must have hubs selected on the enrollment
+                if (hubs == null)
+                {
+                    message = "No hub group defined for the enrollment.";
+                    log.LogInformation("linkedHubs : NULL");
+                    fail = true;
+                }
+                else
+                {
+                    // This is a Contoso Toaster Model 007
+                    if (regId.Contains("sim"))
+                    {
+                        //Find the "-toasters-" IoT hub configured on the enrollment
+                        foreach (string hubString in hubs)
+                        {
+                            if (hubString.Contains("compressor-datastream"))
+                                obj.iotHubHostName = hubString;
+                        }
+
+                        if (obj.iotHubHostName == null)
+                        {
+                            message = "No ntp hub found for the enrollment.";
+                            log.LogInformation(message);
+                            fail = true;
+                        }
+                        else
+                        {
+
+                            string dtmi = "dtmi:example:Compressor;1";
+                          
+                            string dtId = await FindOrCreateTwinAsync(dtmi, regId, log);
+
+                          
+                            // Specify the initial tags for the device.
+                            var tags = new TwinCollection();
+                            tags["dtmi"] = dtmi;
+                            tags["dtId"] = dtId;
+
+                            // Specify the initial desired properties for the device.
+                            var properties = new TwinCollection();
+
+                            // Add the initial twin state to the response.
+                            TwinState twinState = new TwinState(tags, properties);
+                            obj.initialTwin = twinState;
+                            await CreateRelationshipAsync(client, "NTP", regId);
+                        }
+
+
+
+
+                    }
+                    // This is a Contoso Heat pump Model 008
+                    else if (regId.Contains("nit"))
+                    {
+                        //Find the "-heatpumps-" IoT hub configured on the enrollment
+                        foreach (string hubString in hubs)
+                        {
+                            if (hubString.Contains("nithub"))
+                                obj.iotHubHostName = hubString;
+                        }
+
+                        if (obj.iotHubHostName == null)
+                        {
+                            message = "No heat pumps hub found for the enrollment.";
+                            log.LogInformation(message);
+                            fail = true;
+                        }
+                        else
+                        {
+                            string dtmi = "dtmi:example:Compressor;1";
+
+                            string dtId = await FindOrCreateTwinAsync(dtmi, regId, log);
+
+
+                            // Specify the initial tags for the device.
+                            var tags = new TwinCollection();
+                            tags["dtmi"] = dtmi;
+                            tags["dtId"] = dtId;
+
+                            // Specify the initial desired properties for the device.
+                            var properties = new TwinCollection();
+
+                            // Add the initial twin state to the response.
+                            TwinState twinState = new TwinState(tags, properties);
+                            obj.initialTwin = twinState;
+                            await CreateRelationshipAsync(client, "NIT", regId);
+                        }
+                    }
+                    // Unrecognized device.
+                    else
+                    {
+                        fail = true;
+                        message = "Unrecognized device registration.";
+                        log.LogInformation("Unknown device registration");
+                    }
+                }
+            }
+
+            log.LogInformation("\nResponse");
+            log.LogInformation((obj.iotHubHostName != null) ? JsonConvert.SerializeObject(obj) : message);
+
+            return (fail)
+                ? new BadRequestObjectResult(message)
+                : (ActionResult)new OkObjectResult(obj);
+        }
+
+        public class ResponseObj
+        {
+            public string iotHubHostName { get; set; }
+            public TwinState initialTwin { get; set; }
+        }
+
+
+
+
+        public static async Task<string> FindOrCreateTwinAsync(string dtmi, string regId, ILogger log)
+        {
+            // Create Digital Twins client
+            var cred = new DefaultAzureCredential();
+            var client = new DigitalTwinsClient(new Uri(adtInstanceUrl), cred);
+
+            // Find existing DigitalTwin with registration ID
+            try
+            {
+                // Get DigitalTwin with Id 'regId'
+                BasicDigitalTwin existingDt = await client.GetDigitalTwinAsync<BasicDigitalTwin>(regId).ConfigureAwait(false);
+
+                // Check to make sure it is of the correct model type
+                if (StringComparer.OrdinalIgnoreCase.Equals(dtmi, existingDt.Metadata.ModelId))
+                {
+                    log.LogInformation($"DigitalTwin {existingDt.Id} already exists");
+                    return existingDt.Id;
+                }
+
+                // Found DigitalTwin but it is not of the correct model type
+                log.LogInformation($"Found DigitalTwin {existingDt.Id} but it is not of model {dtmi}");
+            }
+            catch (RequestFailedException ex) when (ex.Status == (int)HttpStatusCode.NotFound)
+            {
+                log.LogDebug($"Did not find DigitalTwin {regId}");
+            }
+
+
+
+            var MotorProperty = new Dictionary<string, object>{
+                {"$metadata", new Dictionary<string,object>{}},
+                {"MotorId", "sim300"},
+                {"MotorSpeed", 300}
+            };
+            var AirCleanerProperty = new Dictionary<string, object>{
+               {"$metadata", new Dictionary<string,object>{}},
+               {"AirCleanerId", "sim300"}
+            };
+            var OilCoolerProperty = new Dictionary<string, object>{
+              {"$metadata", new Dictionary<string,object>{}},
+              {"OilCoolerId", "sim300"},
+              {"EnergyConsumed", 300},
+              {"Temperature", 300},
+              {"NoiseLevel", 300}
+            };
+            var PumpProperty = new Dictionary<string, object>{
+             {"$metadata", new Dictionary<string,object>{}},
+             {"PumpId", "300"},
+             {"Vibration", 300}
+            };
+            var TankProperty = new Dictionary<string, object>{
+             {"$metadata", new Dictionary<string,object>{}},
+             {"TankId", "300"},
+             {"Pressure", 300},
+             {"waterOutletValvePressure", 300}
+            };
+
+            BasicDigitalTwin machine = new BasicDigitalTwin();
+            machine.Id = regId;
+            machine.Metadata.ModelId = dtmi;
+            machine.Contents.Add("Motor", MotorProperty);
+            machine.Contents.Add("AirCleaner", AirCleanerProperty);
+            machine.Contents.Add("OilCooler", OilCoolerProperty);
+            machine.Contents.Add("Pump", PumpProperty);
+            machine.Contents.Add("Tank", TankProperty);
+
+
+            await client.CreateOrReplaceDigitalTwinAsync<BasicDigitalTwin>(machine.Id, machine);
+
+
+            // Connect the twins with relationships
+
+            return machine.Id;
+
+        }
+
+            async static Task CreateRelationshipAsync(DigitalTwinsClient client, string srcId, string targetId)
+            {
+                var relationship = new BasicRelationship
+                {
+                    TargetId = targetId,
+                    Name = "contains"
+                };
+
+                try
+                {
+                    string relId = $"{srcId}-contains->{targetId}";
+                    await client.CreateOrReplaceRelationshipAsync(srcId, relId, relationship);
+                    Console.WriteLine("Created relationship successfully");
+                }
+                catch (RequestFailedException e)
+                {
+                    Console.WriteLine($"Create relationship error: {e.Status}: {e.Message}");
+                }
+            }
+
+        
+
+    }
+}
+
+
+
+
+
+
+

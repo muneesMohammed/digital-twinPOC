@@ -1,0 +1,33 @@
+{
+    "@context": "dtmi:dtdl:context;2",
+    "@id": "dtmi:example:Compressor;1",
+    "@type": "Interface",
+    "displayName": "Compressor",
+    "contents": [
+     {
+      "@type": "Component",
+      "name": "Motor",
+      "schema": "dtmi:example:Motor;1"
+     },
+     {
+      "@type": "Component",
+      "name": "AirCleaner",
+      "schema": "dtmi:example:AirCleaner;1"
+     },
+     {
+      "@type": "Component",
+      "name": "OilCooler",
+      "schema": "dtmi:example:Oilcooler;1"
+     },
+     {
+      "@type": "Component",
+      "name": "Pump",
+      "schema": "dtmi:example:Pump;1"
+     },
+     {
+      "@type": "Component",
+      "name": "Tank",
+      "schema": "dtmi:example:Tank;1"
+     }
+    ]
+   }

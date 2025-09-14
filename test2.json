@@ -1,0 +1,20 @@
+{
+  "@context": "dtmi:dtdl:context;2",
+  "@id": "dtmi:com:example:Thermostat;1",
+  "@type": "Interface",
+  "displayName": "Thermostat",
+  "contents": [
+    {
+      "@type": "Property",
+      "name": "energyConsumed",
+      "schema": "double",     
+      "displayName": "Energy Consumed"
+    }
+  ]
+}
+
+
+  
+  
+  
+  

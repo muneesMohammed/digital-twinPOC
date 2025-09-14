@@ -1,0 +1,27 @@
+dotnet run
+
+CreateModels motor Tank pump Oilcooler Aircleaner compressor factory company
+
+
+CreateDigitalTwin dtmi:example:Motor;1 motor0
+CreateDigitalTwin dtmi:example:Compressor;1 compressor0 
+CreateDigitalTwin dtmi:example:Compressor;1 compressor0 MotorId string mot0 MotorSpeed integer 70 AirCleanerId string ac0 OilCoolerId string oc0 EnergyConsumed integer 330 Temperature integer 30 NoiseLevel 20 PumpId string p0 vibration integer 0 TankId string t0 Pressure integer 2 waterOutletValvePressure integer 1
+
+ CreateDigitalTwin dtmi:example:Compressor;1 compressor0 Motor Component MotorId string mot0 MotorSpeed integer 70
+
+
+createDigitalTwin --dtmi "dtmi:example:Compressor;1" "compressor1" --components '{"Motor": {"MotorId": "M1", "MotorSpeed": 100}, "OilCooler": {"OilCoolerId": "OC1", "EnergyConsumed": 200, "Temperature": 80, "NoiseLevel": 75}, "Pump": {"PumpId": "P1", "Vibration": 5}, "Tank": {"TankId": "T1", "Pressure": 120, "waterOutletValvePressure": 30}}'
+
+CreateDigitalTwin dtmi:example:Room;2 room1 RoomName string Room1 Temperature double 80 HumidityLevel double 60
+CreateDigitalTwin dtmi:example:Factory;1" factory0
+CreateDigitalTwin dtmi:example:Factory;1" factory1
+
+
+
+
+CreateRelationship company contains factory0 relationship0
+CreateRelationship company contains factory1 relationship1
+CreateRelationship factory1 contains Compressor relationship2
+CreateRelationship factory1 contains compressor relationship3
+CreateRelationship floor1 contains room1 relationship1
+CreateRelationship factory0 contains sim000001 relationship3

@@ -1,0 +1,52 @@
+{
+    "@context": "dtmi:dtdl:context;2",
+    "@id": "dtmi:example:Thermostat;1",
+    "displayName": "Thermostat",
+    "description": "A simple thermostat device.",
+    "comment": "This is a sample DTDL model for a thermostat device.",
+  
+    "contents": [
+      {
+        "@type": "Interface",
+        "name": "ThermostatInterface",
+        "displayName": "Thermostat Interface",
+        "comment": "Interface for controlling and monitoring the thermostat.",
+        "contents": [
+          {
+            "@type": "Telemetry",
+            "name": "temperature",
+            "displayName": "Temperature",
+            "schema": "double",
+            "unit": "Celsius",
+            "comment": "Current temperature reading from the thermostat."
+          },
+          {
+            "@type": "Property",
+            "name": "targetTemperature",
+            "displayName": "Target Temperature",
+            "schema": "double",
+            "unit": "Celsius",
+            "writable": true,
+            "comment": "Target temperature setpoint for the thermostat."
+          },
+          {
+            "@type": "Command",
+            "name": "setTemperature",
+            "displayName": "Set Temperature",
+            "request": {
+              "name": "newTemperature",
+              "schema": "double",
+              "unit": "Celsius",
+              "comment": "New temperature setpoint to be set on the thermostat."
+            },
+            "response": {
+              "name": "success",
+              "schema": "boolean",
+              "comment": "Indicates whether the temperature setpoint was successfully updated."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  

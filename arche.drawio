@@ -1,0 +1,122 @@
+<mxfile host="app.diagrams.net" modified="2023-12-12T11:39:55.427Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0" etag="cv-FotVlwEIsq1guNKrf" version="22.1.7" type="device">
+  <diagram name="Page-1" id="MLJ0rwkW9VUR6tjtMBYK">
+    <mxGraphModel dx="872" dy="473" grid="0" gridSize="26" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-3" value="" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/iot/IoT_Hub.svg;" parent="1" vertex="1">
+          <mxGeometry x="206.72" y="203.70999999999998" width="54.29" height="54.29" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-7" value="" style="rounded=0;whiteSpace=wrap;html=1;rotation=-90;fillColor=none;flipV=0;" parent="1" vertex="1">
+          <mxGeometry x="17.72" y="145" width="189" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-8" value="" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/iot/IoT_Hub.svg;" parent="1" vertex="1">
+          <mxGeometry x="206.72000000000003" y="103.96" width="54.29" height="54.29" as="geometry" />
+        </mxCell>
+        <mxCell id="XucrwTjdB0ublwSNXk9r-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="kLzB90DuDYY8PLh_c9-v-11" target="kLzB90DuDYY8PLh_c9-v-60">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-11" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#232F3E;fillColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.alexa_enabled_device;" parent="1" vertex="1">
+          <mxGeometry x="95" y="224" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-19" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#232F3E;fillColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.alexa_enabled_device;" parent="1" vertex="1">
+          <mxGeometry x="95.22" y="106" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-20" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;strokeColor=#232F3E;fillColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.alexa_enabled_device;" parent="1" vertex="1">
+          <mxGeometry x="95.22" y="145" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-21" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=3;rounded=0;" parent="1" target="kLzB90DuDYY8PLh_c9-v-20" edge="1" source="kLzB90DuDYY8PLh_c9-v-11">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="137" y="219" as="sourcePoint" />
+            <mxPoint x="133" y="175" as="targetPoint" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-22" value="" style="rounded=0;whiteSpace=wrap;html=1;rotation=-90;fillColor=none;flipV=0;" parent="1" vertex="1">
+          <mxGeometry x="138" y="145" width="189" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="XucrwTjdB0ublwSNXk9r-10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="kLzB90DuDYY8PLh_c9-v-27" target="kLzB90DuDYY8PLh_c9-v-69">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-27" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="499" y="72" width="251" height="232.5" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-29" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Azure_Digital_Twins.svg;fontColor=default;" parent="1" vertex="1">
+          <mxGeometry x="646" y="99" width="92.7" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-31" value="digital twin model" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="616" y="73" width="110" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-58" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kLzB90DuDYY8PLh_c9-v-32" target="kLzB90DuDYY8PLh_c9-v-29" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-32" value="" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/internet_of_things/Digital_Twins.svg;" parent="1" vertex="1">
+          <mxGeometry x="526" y="189" width="68" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-50" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kLzB90DuDYY8PLh_c9-v-40" target="kLzB90DuDYY8PLh_c9-v-49" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-40" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Azure_Data_Explorer_Clusters.svg;labelBorderColor=none;" parent="1" vertex="1">
+          <mxGeometry x="874" y="159" width="55" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-48" value="Azure Data Explorer&lt;br&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="838.5" y="219" width="126" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-49" value="Visualization&lt;br&gt;" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://cdn3.iconfinder.com/data/icons/fintech-icon/128/11_Data_Visualization-128.png" parent="1" vertex="1">
+          <mxGeometry x="990" y="130" width="114" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-68" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kLzB90DuDYY8PLh_c9-v-53" target="kLzB90DuDYY8PLh_c9-v-27" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-53" value="Azure Function &lt;br&gt;for sending&lt;br&gt;&amp;nbsp;telemetry data" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/iot/Function_Apps.svg;" parent="1" vertex="1">
+          <mxGeometry x="401" y="162.63" width="58.22" height="51.37" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-63" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kLzB90DuDYY8PLh_c9-v-60" target="kLzB90DuDYY8PLh_c9-v-62" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-60" value="Device Provisioning&lt;br&gt;Services" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Device_Provisioning_Services.svg;" parent="1" vertex="1">
+          <mxGeometry x="91" y="359" width="42.24" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-65" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kLzB90DuDYY8PLh_c9-v-62" target="kLzB90DuDYY8PLh_c9-v-22" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-66" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kLzB90DuDYY8PLh_c9-v-62" target="kLzB90DuDYY8PLh_c9-v-32" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-62" value="Azure Function&lt;br&gt;&amp;nbsp;for registering&lt;br&gt;&amp;nbsp;new devices in&lt;br&gt;&amp;nbsp;both IoT Hub &lt;br&gt;and Digital Twin." style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/iot/Function_Apps.svg;" parent="1" vertex="1">
+          <mxGeometry x="203.01" y="355" width="58.93" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-70" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="kLzB90DuDYY8PLh_c9-v-69" target="kLzB90DuDYY8PLh_c9-v-40" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-69" value="Event Hub" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Event_Hubs.svg;" parent="1" vertex="1">
+          <mxGeometry x="786" y="168.75" width="35.76" height="37.25" as="geometry" />
+        </mxCell>
+        <mxCell id="XucrwTjdB0ublwSNXk9r-4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="kLzB90DuDYY8PLh_c9-v-78" target="XucrwTjdB0ublwSNXk9r-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-78" value="IOT Hubs" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="198" y="175.25" width="69" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="kLzB90DuDYY8PLh_c9-v-79" value="Devices" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="81.5" y="84" width="61" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="XucrwTjdB0ublwSNXk9r-5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="XucrwTjdB0ublwSNXk9r-1" target="kLzB90DuDYY8PLh_c9-v-53">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="XucrwTjdB0ublwSNXk9r-1" value="" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Event_Grid.svg;" vertex="1" parent="1">
+          <mxGeometry x="317" y="170.5" width="35.5" height="35.5" as="geometry" />
+        </mxCell>
+        <mxCell id="XucrwTjdB0ublwSNXk9r-6" value="Event Grid" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="295" y="207" width="75" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="XucrwTjdB0ublwSNXk9r-14" value="" style="endArrow=classic;html=1;rounded=0;entryX=-0.058;entryY=0.49;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" target="kLzB90DuDYY8PLh_c9-v-78">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="146" y="188" as="sourcePoint" />
+            <mxPoint x="191" y="182" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
